@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+
+    <!-- Базовые метаданные (для превью в мессенджерах) -->
+    <meta name="description" content="Литературный конкурс Пуховочка" />
+    <meta property="og:title" content="Пуховочка" />
+    <meta property="og:description" content="Литературный конкурс" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/og-image.png" />
+
+    <title>Пуховочка</title>
+    <script>
+      ;(function () {
+        // По умолчанию ставим светлую, если ничего нет
+        const theme = localStorage.getItem('theme') || 'light'
+        document.documentElement.setAttribute('data-theme', theme)
+
+        const isSharp = localStorage.getItem('sharp-corners') === 'true'
+        if (isSharp) {
+          document.documentElement.classList.add('sharp-corners')
+        }
+        const fontScale = Number(localStorage.getItem('fontScale'))
+        if (fontScale >= 80 && fontScale <= 140) {
+          document.documentElement.style.fontSize = (16 * fontScale) / 100 + 'px'
+        }
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

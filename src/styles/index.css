@@ -1,0 +1,326 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import '@fontsource-variable/geist';
+
+@custom-variant dark (&:is([data-theme="dark"] *));
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: 'Geist Variable', sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-paper: var(--paper);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* =========================================
+   БАЗОВЫЕ ТЕМЫ (Меняй только цвета внутри блоков)
+   ========================================= */
+
+/* Светлая тема (по умолчанию) */
+[data-theme='light'],
+:root {
+  --background: oklch(0.98 0 0);
+  --surface: oklch(1 0 0); /* Чуть темнее фона */
+  --paper: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --bg-image: none;
+}
+
+/* Темная тема */
+/* Темная тема */
+/* Темная тема */
+[data-theme='dark'] {
+  --background: oklch(0.18 0 0);
+  --surface: oklch(0.18 0 0);
+  --paper: oklch(0.2 0 0); /* Темно-серый, почти черный (но не угольный) */
+  --foreground: oklch(0.95 0 0);
+  --card: oklch(0.22 0 0); /* Карточки чуть светлее фона */
+  --card-foreground: oklch(0.95 0 0);
+  --popover: oklch(0.22 0 0);
+  --popover-foreground: oklch(0.95 0 0);
+
+  --primary: oklch(0.95 0 0); /* Белый (как было) */
+  --primary-foreground: oklch(0.15 0 0); /* Черный текст на белых кнопках */
+
+  --secondary: oklch(0.3 0 0);
+  --secondary-foreground: oklch(0.95 0 0);
+
+  --muted: oklch(0.3 0 0);
+  --muted-foreground: oklch(0.65 0 0);
+
+  --accent: oklch(0.3 0 0);
+  --accent-foreground: oklch(0.95 0 0);
+
+  --destructive: oklch(0.6 0.2 25); /* Оставляем красный, чтобы кнопки удаления были красными */
+  --border: oklch(0.35 0 0);
+  --input: oklch(0.3 0 0);
+  --ring: oklch(0.5 0 0);
+
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --bg-image: none;
+}
+
+/* --- ТЕМА: ХОЛОДНАЯ ПРОЗА (по мотивам Фикбука) --- */
+/* --- ТЕМА: ФИКБУК (Тёплая бумага) --- */
+[data-theme='ficbook'] {
+  /* Фон страницы — тёплый кремовый (как старая бумага) */
+  --background: #413023;
+  --surface: #f6ecda;
+
+  /* 3. Подложка за текстом — светлый кремовый (как страница книги) */
+  --paper: #faf5ea;
+  /* Основной текст — тёмно-коричневый, почти чёрный */
+  --foreground: oklch(0.28 0.03 50);
+
+  /* Карточки и шапка — чуть светлее фона, чтобы выделяться */
+  --card: oklch(0.96 0.02 85);
+  --card-foreground: oklch(0.28 0.03 50);
+
+  /* Попапы и модалки — самый светлый кремовый */
+  --popover: oklch(0.99 0.01 85);
+  --popover-foreground: oklch(0.28 0.03 50);
+
+  /* Главные кнопки (Primary) — горчично-золотистый (как кнопка "Горячая работа") */
+  --primary: oklch(0.68 0.15 75);
+  --primary-foreground: oklch(0.99 0 0); /* Белый текст на кнопках */
+
+  /* Второстепенные элементы — светлый бежевый */
+  --secondary: #faf5ea;
+  --secondary-foreground: oklch(0.28 0.03 50);
+
+  /* Фоны аккордеонов и вторичный текст */
+  --muted: oklch(0.92 0.04 85);
+  --muted-foreground: oklch(0.5 0.05 60); /* Тёплый серо-коричневый */
+
+  /* Эффект наведения (ховер) — чуть темнее бежевый */
+  --accent: oklch(0.88 0.05 85);
+  --accent-foreground: oklch(0.28 0.03 50);
+
+  --destructive: oklch(0.55 0.2 25); /* Классический красный для удаления */
+
+  /* Рамки — тёплые, коричневатые */
+  --border: oklch(0.86 0.04 85);
+  --input: oklch(0.94 0.03 85);
+  --ring: oklch(0.68 0.15 75);
+
+  /* Закругления (у Фикбука они поменьше, чем у нас) */
+  --radius: 0.5rem;
+}
+/* --- ТЕМА: ТЁМНЫЕ ПУШОЧКИ (Тёмный индиго) --- */
+[data-theme='dark-purple'] {
+  /* Оттенок 280 — это глубокий сине-фиолетовый (индиго) */
+  --background: oklch(38.206% 0.10384 288.522 / 0.4);
+
+  /* Surface сделали менее прозрачным (0.85) и чуть светлее */
+  --surface: oklch(17.953% 0.04785 288.272 / 0.65);
+
+  --paper: oklch(26.109% 0.05522 289.667 / 0.9);
+  --foreground: oklch(98.235% 0.01288 71.172); /* Светлый текст с легким холодным оттенком */
+
+  --card: oklch(18.192% 0.04035 293.491 / 0.85); /* Почти непрозрачные карточки */
+  --card-foreground: oklch(0.98 0.01 280);
+
+  --popover: oklch(0.24 0.04 280 / 0.98);
+  --popover-foreground: oklch(0.98 0.01 280);
+
+  /* Главные кнопки — насыщенный индиго, но не «синий-синий» */
+  --primary: oklch(0.65 0.12 280);
+  --primary-foreground: oklch(1 0 0);
+
+  --secondary: oklch(0.28 0.04 280 / 0.8);
+  --secondary-foreground: oklch(0.98 0.01 280);
+
+  --muted: oklch(0.28 0.03 280 / 0.6);
+  --muted-foreground: oklch(0.75 0.03 280);
+
+  --accent: oklch(0.32 0.05 280 / 0.8);
+  --accent-foreground: oklch(0.98 0.01 280);
+
+  --destructive: oklch(0.6 0.2 25);
+  --border: oklch(0.35 0.04 280 / 0.5);
+  --input: oklch(0.28 0.03 280 / 0.8);
+  --ring: oklch(0.65 0.12 280);
+
+  --radius: 0.625rem;
+
+  --bg-image: url('/avatar-canvas.jpg');
+  --bg-size: cover;
+  --bg-repeat: no-repeat;
+  --bg-overlay: rgba(15, 15, 25, 0.85);
+}
+
+/* --- ТЕМА: UCOZ 2010 (Строгий сине-серый) --- */
+[data-theme='ucoz'] {
+  --background: #e5ecf2; /* Светло-серо-голубой фон страницы */
+  --surface: #ffffff; /* Белый для основных контейнеров */
+  --paper: #ffffff;
+
+  --foreground: #2b3a4a; /* Темный сине-серый текст, почти черный */
+  --card: #ffffff;
+  --card-foreground: #2b3a4a;
+
+  --popover: #ffffff;
+  --popover-foreground: #2b3a4a;
+
+  --primary: #3b6b9c; /* Классический "форумный" синий */
+  --primary-foreground: #ffffff;
+
+  --secondary: #dce5ee; /* Светлый серо-голубой для второстепенных элементов */
+  --secondary-foreground: #2b3a4a;
+
+  --muted: #f0f4f8; /* Очень светлый фон для аккордеонов */
+  --muted-foreground: #5a6b7a; /* Средний серо-синий для мета-текста */
+
+  --accent: #c9d8e6; /* Цвет при наведении */
+  --accent-foreground: #2b3a4a;
+
+  --destructive: #c53030; /* Стандартный красный */
+  --border: #a0b4c8; /* Четкая серо-синяя рамка */
+  --input: #ffffff;
+  --ring: #3b6b9c;
+
+  --radius: 0px; /* ГЛАВНОЕ: полностью прямые углы */
+}
+
+/* --- ТЕМА: ПЧЕЛА (Черно-желтая) --- */
+/* --- ТЕМА: ПЧЕЛА (Светлая, медовая) --- */
+[data-theme='bee'] {
+  /* Тёплый кремовый фон с легким желтым оттенком */
+  --background: oklch(0.97 0.02 85 / 0.5);
+  --surface: oklch(1 0 0/0.8); /* Белый для контейнеров */
+  --paper: oklch(1 0 0);
+
+  /* Темно-коричневый, почти черный текст для максимального контраста */
+  --foreground: oklch(0.2 0.01 85);
+
+  /* Карточки белоснежные, чтобы выделяться на кремовом фоне */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2 0.01 85);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0.01 85);
+
+  /* Главные кнопки — яркий, насыщенный мед/желток */
+  --primary: oklch(0.85 0.18 85);
+  --primary-foreground: oklch(0.15 0 0); /* Черный текст на желтых кнопках */
+
+  --secondary: oklch(0.92 0.03 85); /* Светло-желтый для второстепенных элементов */
+  --secondary-foreground: oklch(0.2 0.01 85);
+
+  --muted: oklch(0.94 0.02 85); /* Очень светлый фон для аккордеонов */
+  --muted-foreground: oklch(0.5 0.02 85); /* Серо-коричневый для мета-текста */
+
+  /* Акцент — чуть более насыщенный желтый (для ховера) */
+  --accent: oklch(0.9 0.08 85);
+  --accent-foreground: oklch(0.2 0.01 85);
+
+  --destructive: oklch(0.6 0.2 25);
+  --border: oklch(0.88 0.03 85); /* Теплая песочная рамка */
+  --input: oklch(0.98 0.01 85);
+  --ring: oklch(0.85 0.18 85);
+
+  --radius: 0.625rem;
+
+  --bg-image: url('/bg-bee.jpg');
+  --bg-size: 554px 554px; /* Размер одной плитки */
+  --bg-repeat: repeat; /* Повторять плиткой */
+  --bg-overlay: rgba(255, 255, 255, 0.6);
+}
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    /* Убрали background-image отсюда! */
+  }
+  body {
+    @apply bg-background text-foreground m-0 p-0;
+    /* Теперь фон применяется ТОЛЬКО к body, а сверху накладывается затемнение */
+    background-image:
+      linear-gradient(var(--bg-overlay, transparent), var(--bg-overlay, transparent)),
+      var(--bg-image, none);
+    background-size: var(--bg-size, cover); /* Размер берем из темы (cover по умолчанию) */
+    background-repeat: var(--bg-repeat, no-repeat); /* Повторение берем из темы */
+    background-position: center;
+    background-attachment: fixed;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer utilities {
+  .sharp-corners .rounded-sm:not(.keep-rounded),
+  .sharp-corners .rounded-md:not(.keep-rounded),
+  .sharp-corners .rounded-lg:not(.keep-rounded),
+  .sharp-corners .rounded-xl:not(.keep-rounded),
+  .sharp-corners .rounded-2xl:not(.keep-rounded),
+  .sharp-corners .rounded-3xl:not(.keep-rounded),
+  .sharp-corners .rounded-4xl:not(.keep-rounded),
+  .sharp-corners .rounded-full:not(.keep-rounded) {
+    border-radius: 0px !important;
+  }
+}
