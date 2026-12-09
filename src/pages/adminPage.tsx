@@ -86,7 +86,7 @@ export const AdminPage = () => {
     queryFn: async () => {
       const { data, error } = await supabase
         .from('profiles')
-        .select('id, nickname, display_name, status')
+        .select('id, nickname, display_name, vk_guess_name, status')
       if (error) throw error
       return data as UserProfile[]
     },
@@ -336,7 +336,10 @@ export const AdminPage = () => {
                     className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 p-3 rounded-lg"
                   >
                     <div>
-                      <p className="font-medium text-foreground">{u.display_name || 'Без имени'}</p>
+                      <p className="font-medium text-foreground">
+                        {' '}
+                        {u.vk_guess_name || 'А кто это?'}
+                      </p>
                       <p className="text-sm text-muted-foreground">{u.nickname}</p>
                     </div>
                     <div className="flex gap-2">
@@ -638,7 +641,7 @@ export const AdminPage = () => {
                   .filter((u) => u.status === 'approved')
                   .map((u) => (
                     <div key={u.id} className="p-3 border rounded-lg text-sm bg-card flex flex-col">
-                      <span className="font-medium">{u.display_name || 'Без имени'}</span>
+                      <span className="font-medium">{u.vk_guess_name || 'Без имени'}</span>
                       <span className="text-muted-foreground text-xs">@{u.nickname}</span>
                     </div>
                   ))}

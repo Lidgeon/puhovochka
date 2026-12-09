@@ -61,4 +61,5 @@ export interface Vote {
     nickname: string
     display_name: string
     status: string
+    vk_guess_name: string
   }

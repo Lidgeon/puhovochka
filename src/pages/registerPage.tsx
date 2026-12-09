@@ -61,7 +61,7 @@ export const RegisterPage = () => {
   }
 
   return (
-    <div className="max-w-4xl mx-auto my-8 ">
+    <div className="max-w-4xl mx-auto my-8 px-4 sm:px-6">
       <h1 className="text-xl font-bold text-center">Регистрация в орден пушочков</h1>
       <form className="mt-4 flex flex-col gap-3" onSubmit={handleSubmit}>
         <Input
