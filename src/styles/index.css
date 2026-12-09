@@ -297,23 +297,25 @@
     @apply border-border outline-ring/50;
   }
 
-  html,
-  body {
+  html {
     @apply font-sans;
-    margin: 0;
-    padding: 0;
-    min-height: 100dvh; /* Было 100%, стало 100dvh */
+    height: 100%;
+    overflow: hidden; /* Блокируем скролл на html */
   }
 
   body {
     @apply bg-background text-foreground;
+    height: 100%;
+    overflow-y: auto; /* Скролл только на body */
+    margin: 0;
+    padding: 0;
     background-image:
       linear-gradient(var(--bg-overlay, transparent), var(--bg-overlay, transparent)),
       var(--bg-image, none);
     background-size: var(--bg-size, cover);
     background-repeat: var(--bg-repeat, no-repeat);
     background-position: center;
-    background-attachment: scroll;
+    background-attachment: fixed;
   }
 }
 
