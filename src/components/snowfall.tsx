@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { useSettingsStore } from '@/stores/settingsStore' // Укажи правильный путь к стору
+import { useSettingsStore } from '@/stores/settingsStore'
 
 export const Snowfall = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -16,64 +16,61 @@ export const Snowfall = () => {
     let width = window.innerWidth
     let height = window.innerHeight
 
-    // Настраиваем размер канваса под экран с учетом retina
-    const dpr = Math.min(window.devicePixelRatio || 1, 2) // Ограничиваем до 2 для производительности
+    const dpr = Math.min(window.devicePixelRatio || 1, 2)
     canvas.width = width * dpr
     canvas.height = height * dpr
     ctx.scale(dpr, dpr)
 
-    // Количество снежинок в зависимости от интенсивности (0-5)
-    const particleCounts = [0, 40, 120, 250, 600, 1200]
+    const particleCounts = [0, 25, 60, 180, 600, 1200]
     const count = particleCounts[snowIntensity] || 0
 
     const particles: { x: number; y: number; r: number; d: number; s: number; o: number }[] = []
 
-    // Создаем снежинки
     for (let i = 0; i < count; i++) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: Math.random() * 2 + 1, // Радиус от 1 до 3
-        d: Math.random() * count, // Плотность/смещение
-        s: Math.random() * 1.5 + 0.5, // Скорость падения
-        o: Math.random() * 0.5 + 0.3, // Прозрачность
+        r: Math.random() * 2 + 1,
+        d: Math.random() * count,
+        s: Math.random() * 1.5 + 0.5,
+        o: Math.random() * 0.5 + 0.3,
       })
     }
 
     let angle = 0
+    let isScrolling = false
+    let scrollTimeout: NodeJS.Timeout
 
     const draw = () => {
-      ctx.clearRect(0, 0, width, height)
+      // Пропускаем отрисовку во время скролла — это убирает скачки
+      if (!isScrolling) {
+        ctx.clearRect(0, 0, width, height)
+        angle += 0.01
 
-      // Легкое покачивание снега (ветер)
-      angle += 0.01
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i]
 
-      for (let i = 0; i < particles.length; i++) {
-        const p = particles[i]
+          const x = p.x + Math.sin(angle + p.d) * 20
+          const y = p.y
 
-        // Движение по X (синусоида) и по Y (падение)
-        const x = p.x + Math.sin(angle + p.d) * 20
-        const y = p.y
+          ctx.beginPath()
+          ctx.fillStyle = `rgba(255, 255, 255, ${p.o})`
+          ctx.moveTo(x, y)
+          ctx.arc(x, y, p.r, 0, Math.PI * 2, true)
+          ctx.fill()
 
-        ctx.beginPath()
-        ctx.fillStyle = `rgba(255, 255, 255, ${p.o})`
-        ctx.moveTo(x, y)
-        ctx.arc(x, y, p.r, 0, Math.PI * 2, true)
-        ctx.fill()
+          p.y += p.s
+          p.x += Math.cos(angle + p.d) * 0.5
 
-        // Обновляем позицию
-        p.y += p.s
-        p.x += Math.cos(angle + p.d) * 0.5
-
-        // Если снежинка упала за нижний край - переносим наверх
-        if (p.y > height) {
-          p.y = -10
-          p.x = Math.random() * width
-        }
-        if (p.x > width) {
-          p.x = 0
-        } else if (p.x < 0) {
-          p.x = width
+          if (p.y > height) {
+            p.y = -10
+            p.x = Math.random() * width
+          }
+          if (p.x > width) {
+            p.x = 0
+          } else if (p.x < 0) {
+            p.x = width
+          }
         }
       }
 
@@ -82,20 +79,35 @@ export const Snowfall = () => {
 
     draw()
 
-    // Обработка изменения размера окна
     const handleResize = () => {
-      width = window.innerWidth
-      height = window.innerHeight
-      canvas.width = width * dpr
-      canvas.height = height * dpr
-      ctx.scale(dpr, dpr)
+      const newWidth = window.innerWidth
+      const newHeight = window.innerHeight
+
+      if (newWidth !== width || newHeight !== height) {
+        width = newWidth
+        height = newHeight
+        canvas.width = width * dpr
+        canvas.height = height * dpr
+        ctx.scale(dpr, dpr)
+      }
+    }
+
+    const handleScroll = () => {
+      isScrolling = true
+      clearTimeout(scrollTimeout)
+      scrollTimeout = setTimeout(() => {
+        isScrolling = false
+      }, 150)
     }
 
     window.addEventListener('resize', handleResize)
+    window.addEventListener('scroll', handleScroll, { passive: true })
 
     return () => {
       cancelAnimationFrame(animationFrameId)
+      clearTimeout(scrollTimeout)
       window.removeEventListener('resize', handleResize)
+      window.removeEventListener('scroll', handleScroll)
     }
   }, [snowIntensity])
 
@@ -104,8 +116,13 @@ export const Snowfall = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="pointer-events-none fixed inset-0 z-100 w-full h-full"
-      style={{ width: '100vw', height: '100vh' }}
+      className="pointer-events-none fixed inset-0 z-100"
+      style={{
+        width: '100vw',
+        height: '100vh',
+        willChange: 'transform',
+        touchAction: 'none',
+      }}
     />
   )
 }

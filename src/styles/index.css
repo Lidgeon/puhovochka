@@ -294,21 +294,38 @@
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    /* Убрали background-image отсюда! */
   }
+
+  html,
   body {
-    @apply bg-background text-foreground m-0 p-0;
-    /* Теперь фон применяется ТОЛЬКО к body, а сверху накладывается затемнение */
+    @apply font-sans;
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* Фон вынесен на псевдоэлемент — работает стабильно на мобильных */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: -1;
     background-image:
       linear-gradient(var(--bg-overlay, transparent), var(--bg-overlay, transparent)),
       var(--bg-image, none);
-    background-size: var(--bg-size, cover); /* Размер берем из темы (cover по умолчанию) */
-    background-repeat: var(--bg-repeat, no-repeat); /* Повторение берем из темы */
+    background-size: var(--bg-size, cover);
+    background-repeat: var(--bg-repeat, no-repeat);
     background-position: center;
-    background-attachment: fixed;
-  }
-  html {
-    @apply font-sans;
+    pointer-events: none;
   }
 }
 
