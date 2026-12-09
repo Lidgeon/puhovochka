@@ -214,6 +214,18 @@ export const Layout = () => {
   // 5. Всё проверено и одобрено — только теперь приложение
   return (
     <div className="min-h-screen bg-background p-4 md:p-6 ">
+      <div
+        className="fixed inset-0 -z-10 pointer-events-none"
+        style={{
+          backgroundImage: `
+          linear-gradient(var(--bg-overlay, transparent), var(--bg-overlay, transparent)),
+          var(--bg-image, none)
+        `,
+          backgroundSize: 'var(--bg-size, cover)',
+          backgroundRepeat: 'var(--bg-repeat, no-repeat)',
+          backgroundPosition: 'center',
+        }}
+      />
       <div className="mx-auto max-w-7xl relative">
         <Snowfall />
         <Garland isEnabled={isGarlandEnabled} />

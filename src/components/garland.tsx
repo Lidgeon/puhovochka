@@ -29,7 +29,7 @@ export const Garland = ({ isEnabled }: GarlandProps) => {
     const x = i / (totalLights - 1)
     const archIndex = Math.floor(x * 3)
     const localX = x * 3 - archIndex
-    const maxSag = archIndex === 1 ? 36 : 24
+    const maxSag = archIndex === 1 ? 30 : 22
     const sag = Math.sin(localX * Math.PI) * maxSag
 
     const delay = `${(i % 5) * 0.3}s`
@@ -60,7 +60,7 @@ export const Garland = ({ isEnabled }: GarlandProps) => {
   }
 
   return (
-    <div className="absolute -top-8 left-0 right-0 h-14 pointer-events-none z-50 overflow-visible">
+    <div className="absolute -top-5 -left-4 -right-4 h-14 pointer-events-none z-50 overflow-visible">
       <svg
         className="absolute top-0 left-0 w-full h-full overflow-visible"
         viewBox="0 0 100 40"

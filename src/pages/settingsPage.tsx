@@ -191,7 +191,7 @@ export const SettingsPage = () => {
           <div className="flex flex-col gap-6">
             <div>
               <h3 className="text-lg font-semibold mb-2 ">Тема оформления</h3>
-              <div className="flex flex-wrap gap-4 justify-cente">
+              <div className="flex flex-wrap gap-4 justify-center">
                 {/* 1. СВЕТЛАЯ ТЕМА */}
                 <button
                   type="button"
