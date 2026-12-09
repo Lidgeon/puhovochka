@@ -294,22 +294,16 @@
 
 @layer base {
   :root {
-    --app-height: 100vh; /* Переопределим через JS */
+    --vh: 100vh;
   }
-
+  * {
+    @apply border-border outline-ring/50;
+  }
   html {
     @apply font-sans;
-    height: 100%;
-    overflow: hidden; /* Блокируем скролл на html */
   }
-
   body {
-    @apply bg-background text-foreground;
-    height: 100%;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch; /* Плавный скролл на iOS */
-    margin: 0;
-    padding: 0;
+    @apply bg-background text-foreground m-0 p-0;
   }
 }
 

@@ -9,6 +9,7 @@ import { supabase } from '@/api/supabaseClient'
 import { type ContestPhase, type Profile } from '@/types'
 import { useSettingsStore } from '@/stores/settingsStore'
 import { Snowfall } from '@/components/snowfall'
+import { useViewportHeight } from '@/utils/viewportHeight'
 
 // Единый экран загрузки вместо мигания
 const FullScreenLoader = () => (
@@ -131,6 +132,8 @@ export const Layout = () => {
   const resultsDisabled = phase !== 'results'
   const guessDisabled = phase !== 'reading' || !myGuessing || isPaused
 
+  const vh = useViewportHeight()
+
   const prevUserIdRef = useRef<string | null | undefined>(undefined)
 
   useEffect(() => {
@@ -226,9 +229,9 @@ export const Layout = () => {
     <>
       <div className="min-h-screen bg-background p-4 md:p-6 ">
         <div
-          className="fixed inset-0 -z-10 pointer-events-none"
+          className="fixed top-0 left-0 right-0 pointer-events-none"
           style={{
-            height: 'var(--app-height)',
+            height: `${vh}px`,
             backgroundImage: `
       linear-gradient(var(--bg-overlay, transparent), var(--bg-overlay, transparent)),
       var(--bg-image, none)

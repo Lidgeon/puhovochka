@@ -1,9 +1,17 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useSettingsStore } from '@/stores/settingsStore'
+import { useViewportHeight } from '@/utils/viewportHeight'
 
 export const Snowfall = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const { snowIntensity } = useSettingsStore()
+  const vh = useViewportHeight()
+
+  // Обновляем ref синхронно до paint
+  const heightRef = useRef(vh)
+  useLayoutEffect(() => {
+    heightRef.current = vh
+  }, [vh])
 
   useEffect(() => {
     if (snowIntensity === 0 || !canvasRef.current) return
@@ -13,25 +21,25 @@ export const Snowfall = () => {
     if (!ctx) return
 
     let animationFrameId: number
-
-    // Фиксируем размеры один раз
     const width = window.innerWidth
-    const height = window.innerHeight
-
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
-    canvas.width = width * dpr
-    canvas.height = height * dpr
-    ctx.scale(dpr, dpr)
+
+    const setup = () => {
+      const h = heightRef.current
+      canvas.width = width * dpr
+      canvas.height = h * dpr
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    }
+    setup()
 
     const particleCounts = [0, 25, 40, 100, 600, 1200]
     const count = particleCounts[snowIntensity] || 0
-
     const particles: { x: number; y: number; r: number; d: number; s: number; o: number }[] = []
 
     for (let i = 0; i < count; i++) {
       particles.push({
         x: Math.random() * width,
-        y: Math.random() * height,
+        y: Math.random() * heightRef.current,
         r: Math.random() * 2 + 1,
         d: Math.random() * count,
         s: Math.random() * 1.5 + 0.5,
@@ -43,12 +51,9 @@ export const Snowfall = () => {
     let lastTime = performance.now()
 
     const draw = (time: number) => {
-      // Считаем время между кадрами
-      const dt = time - lastTime
+      const height = heightRef.current
+      const dt = Math.min(time - lastTime, 50)
       lastTime = time
-
-      // Нормализуем под 60 FPS (16.67ms на кадр)
-      // Если экран 120Hz, dt будет ~8ms, timeScale будет 0.5 -> скорость та же
       const timeScale = dt / 16.67
 
       ctx.clearRect(0, 0, width, height)
@@ -56,17 +61,14 @@ export const Snowfall = () => {
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i]
-
         const x = p.x + Math.sin(angle + p.d) * 20
         const y = p.y
 
         ctx.beginPath()
         ctx.fillStyle = `rgba(255, 255, 255, ${p.o})`
-        ctx.moveTo(x, y)
         ctx.arc(x, y, p.r, 0, Math.PI * 2, true)
         ctx.fill()
 
-        // Умножаем движение на timeScale
         p.y += p.s * timeScale
         p.x += Math.cos(angle + p.d) * 0.5 * timeScale
 
@@ -74,22 +76,16 @@ export const Snowfall = () => {
           p.y = -10
           p.x = Math.random() * width
         }
-        if (p.x > width) {
-          p.x = 0
-        } else if (p.x < 0) {
-          p.x = width
-        }
+        if (p.x > width) p.x = 0
+        else if (p.x < 0) p.x = width
       }
 
       animationFrameId = requestAnimationFrame(draw)
     }
 
-    // Запускаем с текущим временем
     draw(performance.now())
 
-    return () => {
-      cancelAnimationFrame(animationFrameId)
-    }
+    return () => cancelAnimationFrame(animationFrameId)
   }, [snowIntensity])
 
   if (snowIntensity === 0) return null
@@ -97,11 +93,8 @@ export const Snowfall = () => {
   return (
     <canvas
       ref={canvasRef}
-      className="pointer-events-none fixed inset-0 z-100"
-      style={{
-        width: '100vw',
-        height: '100dvh',
-      }}
+      className="pointer-events-none fixed top-0 left-0 z-100"
+      style={{ width: '100vw', height: `${vh}px` }}
     />
   )
 }
