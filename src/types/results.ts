@@ -1,4 +1,4 @@
-import type { Profile } from '@/types'
+import { type Profile } from '@/types'
 
 // Берем только те поля, которые мы реально запрашиваем из базы
 export type StoryAuthorProfile = Pick<

@@ -1,6 +1,6 @@
-import { type Profile } from '@/types'
+import { type StoryAuthorProfile } from "@/types/results"
 
-export const getAuthorDisplayName = (profile: Profile | null): string => {
+export const getAuthorDisplayName = (profile: StoryAuthorProfile | null): string => {
   if (!profile) return 'Неизвестный'
 
   switch (profile.author_display) {
