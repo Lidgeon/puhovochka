@@ -89,7 +89,7 @@ export const Snowfall = () => {
       className="pointer-events-none fixed inset-0 z-100"
       style={{
         width: '100vw',
-        height: '100vh',
+        height: '100dvh',
       }}
     />
   )
