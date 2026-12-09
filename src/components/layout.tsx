@@ -166,6 +166,16 @@ export const Layout = () => {
     }
   }, [queryClient])
 
+  useEffect(() => {
+    const setAppHeight = () => {
+      const height = window.innerHeight
+      document.documentElement.style.setProperty('--app-height', `${height}px`)
+    }
+
+    setAppHeight()
+    // НЕ слушаем resize — высота фиксируется один раз
+  }, [])
+
   // ===== ГЕЙТЫ: строгий порядок, без дырок =====
 
   // 1. Сессия ещё проверяется — ничего не решаем
@@ -218,6 +228,7 @@ export const Layout = () => {
         <div
           className="fixed inset-0 -z-10 pointer-events-none"
           style={{
+            height: 'var(--app-height)',
             backgroundImage: `
       linear-gradient(var(--bg-overlay, transparent), var(--bg-overlay, transparent)),
       var(--bg-image, none)
@@ -225,7 +236,6 @@ export const Layout = () => {
             backgroundSize: 'var(--bg-size, cover)',
             backgroundRepeat: 'var(--bg-repeat, no-repeat)',
             backgroundPosition: 'center',
-            height: '100dvh' /* Добавил */,
           }}
         />
 

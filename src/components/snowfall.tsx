@@ -40,10 +40,19 @@ export const Snowfall = () => {
     }
 
     let angle = 0
+    let lastTime = performance.now()
 
-    const draw = () => {
+    const draw = (time: number) => {
+      // Считаем время между кадрами
+      const dt = time - lastTime
+      lastTime = time
+
+      // Нормализуем под 60 FPS (16.67ms на кадр)
+      // Если экран 120Hz, dt будет ~8ms, timeScale будет 0.5 -> скорость та же
+      const timeScale = dt / 16.67
+
       ctx.clearRect(0, 0, width, height)
-      angle += 0.01
+      angle += 0.01 * timeScale
 
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i]
@@ -57,8 +66,9 @@ export const Snowfall = () => {
         ctx.arc(x, y, p.r, 0, Math.PI * 2, true)
         ctx.fill()
 
-        p.y += p.s
-        p.x += Math.cos(angle + p.d) * 0.5
+        // Умножаем движение на timeScale
+        p.y += p.s * timeScale
+        p.x += Math.cos(angle + p.d) * 0.5 * timeScale
 
         if (p.y > height) {
           p.y = -10
@@ -74,7 +84,8 @@ export const Snowfall = () => {
       animationFrameId = requestAnimationFrame(draw)
     }
 
-    draw()
+    // Запускаем с текущим временем
+    draw(performance.now())
 
     return () => {
       cancelAnimationFrame(animationFrameId)

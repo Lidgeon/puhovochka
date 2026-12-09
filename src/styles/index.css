@@ -293,8 +293,8 @@
 }
 
 @layer base {
-  * {
-    @apply border-border outline-ring/50;
+  :root {
+    --app-height: 100vh; /* Переопределим через JS */
   }
 
   html {
@@ -306,16 +306,10 @@
   body {
     @apply bg-background text-foreground;
     height: 100%;
-    overflow-y: auto; /* Скролл только на body */
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch; /* Плавный скролл на iOS */
     margin: 0;
     padding: 0;
-    background-image:
-      linear-gradient(var(--bg-overlay, transparent), var(--bg-overlay, transparent)),
-      var(--bg-image, none);
-    background-size: var(--bg-size, cover);
-    background-repeat: var(--bg-repeat, no-repeat);
-    background-position: center;
-    background-attachment: fixed;
   }
 }
 
