@@ -218,12 +218,13 @@ export const Layout = () => {
         className="fixed inset-0 -z-10 pointer-events-none"
         style={{
           backgroundImage: `
-          linear-gradient(var(--bg-overlay, transparent), var(--bg-overlay, transparent)),
-          var(--bg-image, none)
-        `,
+      linear-gradient(var(--bg-overlay, transparent), var(--bg-overlay, transparent)),
+      var(--bg-image, none)
+    `,
           backgroundSize: 'var(--bg-size, cover)',
           backgroundRepeat: 'var(--bg-repeat, no-repeat)',
           backgroundPosition: 'center',
+          height: '100dvh' /* Добавил */,
         }}
       />
       <div className="mx-auto max-w-7xl relative">

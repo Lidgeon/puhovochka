@@ -13,15 +13,17 @@ export const Snowfall = () => {
     if (!ctx) return
 
     let animationFrameId: number
-    let width = window.innerWidth
-    let height = window.innerHeight
+
+    // Фиксируем размеры ОДИН РАЗ при инициализации
+    const width = window.innerWidth
+    const height = window.innerHeight
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
     canvas.width = width * dpr
     canvas.height = height * dpr
     ctx.scale(dpr, dpr)
 
-    const particleCounts = [0, 40, 120, 250, 600, 1200]
+    const particleCounts = [0, 15, 25, 55, 150, 1200]
     const count = particleCounts[snowIntensity] || 0
 
     const particles: { x: number; y: number; r: number; d: number; s: number; o: number }[] = []
@@ -74,19 +76,9 @@ export const Snowfall = () => {
 
     draw()
 
-    const handleResize = () => {
-      width = window.innerWidth
-      height = window.innerHeight
-      canvas.width = width * dpr
-      canvas.height = height * dpr
-      ctx.scale(dpr, dpr)
-    }
-
-    window.addEventListener('resize', handleResize)
-
+    // НЕ слушаем resize — размеры фиксированы
     return () => {
       cancelAnimationFrame(animationFrameId)
-      window.removeEventListener('resize', handleResize)
     }
   }, [snowIntensity])
 
@@ -98,7 +90,7 @@ export const Snowfall = () => {
       className="pointer-events-none fixed inset-0 z-100"
       style={{
         width: '100vw',
-        height: '100vh',
+        height: '100dvh',
       }}
     />
   )

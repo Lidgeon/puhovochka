@@ -60,7 +60,7 @@ export const Garland = ({ isEnabled }: GarlandProps) => {
   }
 
   return (
-    <div className="absolute -top-5 -left-4 -right-4 h-14 pointer-events-none z-50 overflow-visible">
+    <div className="absolute -top-6 -left-2 -right-2 h-14 pointer-events-none z-50 overflow-visible">
       <svg
         className="absolute top-0 left-0 w-full h-full overflow-visible"
         viewBox="0 0 100 40"
