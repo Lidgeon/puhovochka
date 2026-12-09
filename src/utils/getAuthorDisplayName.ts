@@ -1,4 +1,4 @@
-import type { Profile } from '@/types/results'
+import type { Profile } from "@/types"
 
 export const getAuthorDisplayName = (profile: Profile | null): string => {
   if (!profile) return 'Неизвестный'
